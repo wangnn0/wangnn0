@@ -13,7 +13,7 @@ def teardown_module():
 
 
 
-
+@pytest.mark.api
 def test_demo2():
         raw = requests.get('http://httpbin.org/get').json()
 
@@ -31,7 +31,6 @@ def teardown_function():
 @pytest.mark.parametrize("aa",[[test_demo2()]])
 def test_demo(aa):
         print("test_demo",aa)
-
 
 
 
@@ -59,6 +58,6 @@ class TestDemo:
 
 
 
-if __name__ == '__main__':
-    pytest.main(["-s","-v","--capture=sys","Test_demo1.py","--clean-alluredir","--alluredir=./allure-results"])
+# if __name__ == '__main__':
+    # pytest.main(["-s","-v","--capture=sys","Test_demo1.py","--clean-alluredir","--alluredir=./allure-results"])
     # os.system(r"allure generate -c -o ./测试报告")
